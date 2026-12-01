@@ -1,0 +1,111 @@
+
+Breakdown of the bash script: 
+
+1. Lines 1-34: Read the command and check the inputs
+The first line, #!/usr/bin/env bash, tells the computer to interpret the file as a Bash script. The next setting, set -Eeuo pipefail, helps catch errors. For example, if the aligner fails while sending data to SAMtools, Bash can detect that failure even though SAMtools is the last command in the sequence.
+
+The while loop reads the options supplied by the user. If you enter --threads 4, the script saves 4 in the variable threads, then moves on to the next option. This lets the same script process another dataset without editing the code.
+
+| Input | Meaning for W-11 |
+|---|---|
+| `--ref` | The reference genome in FASTA format. This supplies the sequence and coordinates used for alignment. |
+| `--r1` | `FC20150701_1.phred33.fq.gz`, containing the reads and their per-base quality scores. W-11 is single-end, so there is no `--r2`. |
+| `--manifest` | The two-column table linking each barcode sequence to a sample name. For reads already separated into one sample, the script accepts `--sample` instead. |
+| `--adapter1` | `AGATCGGAA`, the adapter sequence supplied by the course trimming example. |
+| `--ploidy 2` | Tells the variant caller to evaluate diploid genotypes, allowing two allele copies per sample at a locus. |
+| `--gff` | The matching gene annotation, used to predict what a variant might do to a transcript. |
+| `--out` | The new directory where the script will write results. |
+
+Before doing computational work, the script checks that required files exist and contain data, the options make sense together, and the necessary programs are installed. For example, supplying --adapter2 without a second read file produces an error.
+
+2. Lines 36-49: Starts the run log and index the reference
+
+The script creates the output directory and a work/ folder for intermediate files. tee displays messages in the terminal and saves them to run.log. The log records the command and software versions, so someone reviewing your assignment can see how the results were produced.
+
+The script then copies the reference FASTA into work/ and builds two indexes with different purposes.
+
+| Command | What it does |
+|---|---|
+| `samtools faidx "$work/ref.fa"` | Creates a `.fai` index so software can retrieve a particular reference sequence or interval quickly. |
+| `minimap2 -x sr ... -d "$work/ref.mmi" "$work/ref.fa"` | Creates the search index that Minimap2 uses to locate short sequencing reads within the genome. |
+
+Both indexes are built once and reused for all samples.
+
+3. Lines 51-56 - Measures the quality of the original reads
+
+The first fastp command examines the pooled FASTQ before barcode removal or trimming. It reports read lengths, base quality, GC content, and overrepresented sequences. Filtering and adapter trimming are disabled for this pass so that the report describes what entered the pipeline.
+
+For W-11, the input contained 250,000 reads, with 47.7% GC and 80.6% of bases at Q20 or higher. A Q20 base has an estimated sequencing-error probability of 1 in 100.
+
+This is where your earlier Phred question matters. Phred+33 is the encoding used to store quality scores; Q20 is a threshold applied to the decoded scores.
+
+TROUBLESHOOTING: If quality looks unusually high, check the source encoding. Phred+33 and Phred+64 represent the same quality scores using different characters. The packaged W-11 file already uses Phred+33. This script expects that encoding for every input.
+
+4. Lines 58-83 - Assigs each read to its sample
+
+This step is called demultiplexing. The plants’ DNA fragments were pooled for sequencing, and a short barcode at the beginning of a read identifies its sample of origin.
+
+For example, the W-11 barcode table associates CTGACCGAACGAT with sample FC20150701_1_BC09. The script writes this barcode with a leading ^, which tells Cutadapt to look for it at the start of the read. -e 0 requires an exact match, and --no-indels disallows insertions or deletions in the barcode match.
+
+When Cutadapt finds that barcode, it removes the barcode bases and writes the remaining sequence to the BC09 FASTQ. Removing the tag matters because it was added to identify the sample and would otherwise be presented to the aligner.
+
+The script also checks for duplicate sample names and ambiguous barcodes. For example, if one barcode were ACGT and another were ACGTAA, a read beginning with the longer sequence would also begin with the shorter one.
+
+W-11 result: 108,328 reads matched one of the 48 barcodes. The other 141,672 went into the unknown group and were excluded from sample-level calling. That count tells us how many reads lacked an exact match; it cannot tell us why each individual read failed to match.
+
+TROUBLESHOOTING: If few reads match, check the orientation and completeness of the barcode table and whether barcodes were already removed. Cutadapt describes matched barcodes as “adapters” in its log. At this stage that count means sample assignments. The later fastp adapter count refers to library adapter contamination. Reads with unknown barcodes cannot support a named plant's genotype.
+
+5. Lines 84-103 - Trim adapters and filter poor-quality reads 
+
+The line for sample in "${samples[@]}"; do starts a loop. From here through line 119, Bash processes one sample at a time. This is the second fastp command, and this time it changes which bases and reads continue to alignment.
+
+| Setting | What it means |
+|---|---|
+| `--adapter_sequence AGATCGGAA` | Trims recognized library adapter sequence. This serves a different purpose from barcode removal: the barcode identifies the plant, while the adapter comes from library preparation. |
+| `--cut_tail --cut_window_size 4 --cut_mean_quality 20` | Examines quality in four-base windows and trims the tail when window quality falls below the specified threshold. This can save the usable portion of a read. |
+| `--qualified_quality_phred 20 --unqualified_percent_limit 40` | Labels bases below Q20 as low quality and rejects a read if more than 40% of its bases are low quality. |
+| `--length_required 50` | Rejects a read if fewer than 50 bases remain after trimming. |
+| `--n_base_limit 5` | Rejects a read containing more than five `N` bases. An `N` means the sequencer could not identify the base. |
+
+TROUBLESHOOTING: If many reads disappear, compare the short-read and low-quality counts in trim_qc.json. Short GBS inserts may consist mostly of barcode and adapter. Also check adapter orientation, the expected read length, and the quality encoding.
+
+6. Lines 105-119 - Align reads, sort them, and check the BAM
+
+minimap2 -ax sr takes a cleaned read and searches for a plausible location in the reference. The sr setting selects the short-read preset. The resulting alignment records the reference sequence, position, orientation, and how the read matches the reference.
+
+The -R argument adds a read group. Its SM field stores the sample name. This connects the barcode assignment in step 4 to the genotype column in the final VCF. Without preserving that identity, the caller could combine evidence from different plants.
+
+The main command is: 
+
+map_reads | samtools sort -T "$work/coord" -o "$bam"
+
+The vertical bar | sends Minimap2’s output directly to SAMtools. samtools sort arranges the alignments by genomic position and writes aligned.bam, a compressed binary alignment file.
+
+The optional --dedup branch can remove coordinate duplicates. It was left off for W-11 because genotyping-by-sequencing uses restriction enzymes. Independent DNA fragments can legitimately begin at the same cut site, so removing every apparent coordinate duplicate could discard genuine evidence.
+
+Finally, samtools quickcheck performs a basic file-integrity check, samtools index makes the BAM searchable by region, and samtools flagstat summarizes the alignments. Each BAM path is added to work/bams.txt for joint calling. Across W-11, 90,284 primary reads mapped, or 95.8% of the retained reads.
+
+TROUBLESHOOTING: If mapping is low, confirm species, assembly, read lengths, and removal of non-genomic sequence. Reads from duplicated genome regions may align to several places with similar scores. A mapped read can still have low mapping quality.
+
+TROUBLESHOOTING: If indexing fails, check for a truncated BAM or insufficient disk space. Compare the number of primary reads in flagstat with the number accepted by fastp. An empty sample provides no genotype evidence. Examine its barcode and trimming report before interpreting missing values.
+
+7. Lines 121-124 - Call variants across all 48 samples 
+
+This is where aligned reads become candidate SNPs and indels. A SNP changes one base; an indel inserts or deletes bases relative to the reference. Three BCFtools commands work in sequence.
+
+| Command | What it contributes |
+|---|---|
+| `bcftools mpileup` | Looks across the BAMs at each covered reference position and gathers read evidence. `-q 20` sets the minimum **mapping quality**: how confidently the whole read was placed. `-Q 20` sets the minimum **base quality**: how confidently the particular letter was read. `-d 1000` caps depth per input BAM per position. |
+| `bcftools call -mv --ploidy 2` | Uses the evidence to infer diploid genotypes. `-m` selects the multiallelic calling model, and `-v` outputs variant sites. Each plant retains its own genotype column. |
+| `bcftools norm` | Checks reference alleles against the FASTA and standardizes variant representation, including left-aligning indels. The result is `variants.vcf`. |
+
+TROUBLESHOOTING: If a genotype is missing, check its sample depth and whether that GBS fragment was sequenced. A site can be supported in one plant and have no coverage in another. A position absent from this variants-only VCF could be invariant, uncovered, or have insufficient evidence. The calls are candidates for follow-up analysis, and GBS depth can vary markedly among plants.
+
+8. Lines 126-133 - Annotate variants and mark the run complete 
+
+If you supply --gff, bcftools csq compares the variants with gene and transcript coordinates from the same assembly. It writes predicted consequences to annotated.vcf. For example, a synonymous change preserves the encoded amino acid, while a missense change alters it. --local-csq evaluates each variant separately, and --ncsq 64 provides room to record multiple predicted consequences.
+
+The last lines count the variant records and create an empty file named COMPLETE. That file tells you the script reached the end successfully. To inspect the biology, open variants.vcf for the genotype evidence and annotated.vcf for the predicted transcript effects. Use run.log to trace how those files were produced.
+
+TROUBLESHOOTING: If there are no annotations, check the assembly version, chromosome names, transcript-to-gene parent relationships, and coding phases. Variants outside annotated features can legitimately lack a BCSQ tag. The public GFF lists CDS and UTR intervals without separate exon records. The log reports zero explicit exons and warns about unspecified UTR phase. Coding predictions use the indexed CDS intervals. Treat splice-boundary interpretation cautiously with these models. The practice GFF can trigger an exon-phase warning. Its CDS has a defined phase, and both known example consequences are recovered.
+
