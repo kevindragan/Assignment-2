@@ -24,13 +24,42 @@ Where to Start
 
 Tool Installation
 
-Use a Linux terminal or Ubuntu under WSL on Windows. With Conda installed, run the following from the unzipped project directory. The version numbers match those used for the analyses.
+Open an Ubuntu terminal. On Windows, open the Ubuntu application installed through Windows Subsystem for Linux (WSL). If Ubuntu is not installed yet, follow the Microsoft WSL installation instructions first. Enter the commands below in Ubuntu.
+Refresh Ubuntu's package list once, then install each sequencing tool. If prompted, enter your Ubuntu password and confirm the installation.
 ```bash
-conda create -y -n bvg2 --override-channels -c conda-forge -c bioconda \
-  fastp=0.24.0 cutadapt=5.2 minimap2=2.27 samtools=1.21 bcftools=1.21
-conda activate bvg2
+sudo apt update
+sudo apt install fastp
+sudo apt install cutadapt
+sudo apt install minimap2
+sudo apt install samtools
+sudo apt install bcftools
 ```
-Assembly download and checksum verification use curl, gzip, and sha256sum. Allow about 10 GB of free disk space and 8 GB of RAM for the soybean run. Installation help is available in the Conda guide.
+fastp checks read quality and trims reads. Cutadapt separates the pooled W-11 reads by sample barcode. Minimap2 aligns the reads, SAMtools sorts and indexes the alignments, and BCFtools calls and annotates variants.
+Install the utilities used to unpack the assignment, download the soybean reference and verify its checksum.
+```bash
+sudo apt install unzip curl gzip coreutils
+```
+If Ubuntu reports “Unable to locate package” for a sequencing tool, enable the Ubuntu Universe repository, refresh the package list, and retry that tool’s install command.
+```bash
+sudo apt install software-properties-common
+sudo add-apt-repository universe
+sudo apt update
+```
+Check that all five programs print a version before starting the example.
+```bash
+fastp --version
+cutadapt --version
+minimap2 --version
+samtools --version
+bcftools --version
+```
+Ubuntu installs the versions available for your release. The archived course run used fastp 0.24.0, Cutadapt 5.2, Minimap2 2.27, SAMtools 1.21 and BCFtools 1.21. Each new run records its own versions in run.log. Allow about 10 GB of free disk space and 8 GB of RAM for the soybean run.
+If you already extracted the assignment, open a terminal in the folder containing pipeline.sh. Otherwise, from the directory containing the downloaded ZIP, run:
+```bash
+unzip BVG7003_Assignment2.zip
+cd BVG7003_Assignment2
+```
+
 
 Test Sample
 
