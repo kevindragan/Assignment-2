@@ -6,13 +6,21 @@ The purpose of this pipeline is to generate a VCF file and associated annotation
 Where to Start
 
 `course/RESULTS.md` -> Observations from the W-11 run and their biological interpretation
+
 `course/verified/variants.vcf` -> Joint variant calls from the assignment FASTQ
+
 `course/verified/annotated.vcf` -> The same calls with predicted local consequences in soybean transcripts
+
 `course/sample_summary.tsv` -> Assigned reads, reads retained, and mapping counts for each barcode
+
 `course/verified/run.log` -> Commands, tool versions, read counts, and diagnostics from the course run
+
 `pipeline.sh` -> Commented Bash script for the full workflow
+
 `WIKI.md` -> Step-by-step explanations and troubleshooting
+
 `example/` -> Small paired-end practice dataset, a matching reference, and verified example outputs
+
 
 Tool Installation
 
@@ -62,11 +70,17 @@ Supply an uncompressed reference FASTA, one Phred+33 FASTQ (plain or gzip), and 
 Option/When to Use It
 
 `--ploidy 1` or `--ploidy 2` -> Choose the number of chromosome copies assumed at each locus. The default is two.
+
 `--adapter1`, `--adapter2` -> Supply known adapter sequences for read 1 or read 2. Otherwise fastp attempts detection.
+
 `--dedup` -> Remove coordinate duplicates when appropriate for the library preparation.
+
 `--threads N` -> Set computational threads for indexing, alignment and fastp. Default is 2.
+
 `--gff` -> Add functional predictions using a matching BCFtools csq-compatible GFF3, optionally gzip-compressed.
+
 `--out` -> Supply a new output directory. Each successful run creates a COMPLETE marker.
+
 
 Inspect the results
 
