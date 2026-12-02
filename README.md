@@ -54,12 +54,7 @@ samtools --version
 bcftools --version
 ```
 Ubuntu installs the versions available for your release. The archived course run used fastp 0.24.0, Cutadapt 5.2, Minimap2 2.27, SAMtools 1.21 and BCFtools 1.21. Each new run records its own versions in run.log. Allow about 10 GB of free disk space and 8 GB of RAM for the soybean run.
-If you already extracted the assignment, open a terminal in the folder containing pipeline.sh. Otherwise, from the directory containing the downloaded ZIP, run:
-```bash
-unzip BVG7003_Assignment2.zip
-cd BVG7003_Assignment2
-```
-
+If you already extracted the assignment, open a terminal in the folder containing pipeline.sh. 
 
 Test Sample
 
