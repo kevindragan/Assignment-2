@@ -1,0 +1,2251 @@
+Command: bash pipeline.sh --ref reference_data/soybean.fa --manifest course/input/FC20150701_1.txt --r1 course/input/FC20150701_1.fq.gz --phred64 --adapter1 AGATCGGAA --threads 4 --gff course/annotation/soybean.csq.gff3.gz --out course/verified
+fastp 0.24.0
+2.27-r1193
+samtools 1.21
+bcftools 1.21
+[M::mm_idx_gen::11.871*1.53] collected minimizers
+[M::mm_idx_gen::14.798*2.00] sorted minimizers
+[M::main::18.871*1.78] loaded/built the index for 1190 target sequence(s)
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::19.361*1.76] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -x sr -I 8G -t 4 -d course/verified/work/ref.mmi course/verified/work/ref.fa
+[M::main] Real time: 19.406 sec; CPU: 34.139 sec; Peak RSS: 3.710 GB
+Read1 before filtering:
+total reads: 250000
+total bases: 31099511
+Q20 bases: 25058099(80.5739%)
+Q30 bases: 921709(2.96374%)
+
+Read1 after filtering:
+total reads: 250000
+total bases: 31099511
+Q20 bases: 25058099(80.5739%)
+Q30 bases: 921709(2.96374%)
+
+Filtering result:
+reads passed filter: 250000
+reads failed due to low quality: 0
+reads failed due to too many N: 0
+
+JSON report: course/verified/raw_qc.json
+HTML report: course/verified/raw_qc.html
+
+fastp -i course/verified/work/r1.phred33.fq.gz --disable_adapter_trimming --disable_quality_filtering --disable_length_filtering --disable_trim_poly_g --dont_eval_duplication --overrepresentation_analysis --thread 4 -h course/verified/raw_qc.html -j course/verified/raw_qc.json 
+fastp v0.24.0, time used: 7 seconds
+5.2
+This is cutadapt 5.2 with Python 3.12.14
+Command line parameters: -g file:course/verified/work/barcodes.fa -e 0 --no-indels -o course/verified/work/demux/{name}.R1.fq.gz course/verified/work/r1.phred33.fq.gz
+Building index of 48 adapters ...
+Built an index containing 48 strings.
+Processing single-end reads on 1 core ...
+
+=== Summary ===
+
+Total reads processed:                 250,000
+Reads with adapters:                   108,328 (43.3%)
+
+== Read fate breakdown ==
+Reads discarded as untrimmed:                0 (0.0%)
+Reads written (passing filters):       250,000 (100.0%)
+
+Total basepairs processed:    31,099,511 bp
+Total written (filtered):     29,597,742 bp (95.2%)
+
+=== Adapter FC20150701_1_BC09 ===
+
+Sequence: CTGACCGAACGAT; Type: anchored 5'; Length: 13; Trimmed: 1735 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1735	0.0	0	1735
+
+
+=== Adapter FC20150701_1_BC10 ===
+
+Sequence: TCCTCGAATCGAT; Type: anchored 5'; Length: 13; Trimmed: 1942 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1942	0.0	0	1942
+
+
+=== Adapter FC20150701_1_BC11 ===
+
+Sequence: TAGGTGGTTCGAT; Type: anchored 5'; Length: 13; Trimmed: 2140 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2140	0.0	0	2140
+
+
+=== Adapter FC20150701_1_BC12 ===
+
+Sequence: TCTAACGGACGAT; Type: anchored 5'; Length: 13; Trimmed: 3147 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	3146	0.0	0	3146
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC13 ===
+
+Sequence: TTGGAGTGTCGAT; Type: anchored 5'; Length: 13; Trimmed: 1775 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1774	0.0	0	1774
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC14 ===
+
+Sequence: TCTAGAGGTCGAT; Type: anchored 5'; Length: 13; Trimmed: 2657 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2654	0.0	0	2654
+15	3	0.0	0	3
+
+
+=== Adapter FC20150701_1_BC15 ===
+
+Sequence: TCTGGATGACGAT; Type: anchored 5'; Length: 13; Trimmed: 2077 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2076	0.0	0	2076
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC16 ===
+
+Sequence: TCTATTCGTCGAT; Type: anchored 5'; Length: 13; Trimmed: 1720 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1720	0.0	0	1720
+
+
+=== Adapter FC20150701_1_BC17 ===
+
+Sequence: AGGCAATTGCGAT; Type: anchored 5'; Length: 13; Trimmed: 1545 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1545	0.0	0	1545
+
+
+=== Adapter FC20150701_1_BC18 ===
+
+Sequence: TTAGTCGGACGAT; Type: anchored 5'; Length: 13; Trimmed: 1547 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1546	0.0	0	1546
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC19 ===
+
+Sequence: CAGATCCATCGAT; Type: anchored 5'; Length: 13; Trimmed: 1882 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1882	0.0	0	1882
+
+
+=== Adapter FC20150701_1_BC20 ===
+
+Sequence: TCGCAATTACGAT; Type: anchored 5'; Length: 13; Trimmed: 2299 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2297	0.0	0	2297
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC21 ===
+
+Sequence: TTCGAGACGCGAT; Type: anchored 5'; Length: 13; Trimmed: 2475 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2475	0.0	0	2475
+
+
+=== Adapter FC20150701_1_BC22 ===
+
+Sequence: TGCCACGAACGAT; Type: anchored 5'; Length: 13; Trimmed: 3164 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	3162	0.0	0	3162
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC23 ===
+
+Sequence: AACCTCATTCGAT; Type: anchored 5'; Length: 13; Trimmed: 1429 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1429	0.0	0	1429
+
+
+=== Adapter FC20150701_1_BC24 ===
+
+Sequence: CCTGAGATACGAT; Type: anchored 5'; Length: 13; Trimmed: 1765 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1765	0.0	0	1765
+
+
+=== Adapter FC20150701_1_BC25 ===
+
+Sequence: TTACAACCTCGAT; Type: anchored 5'; Length: 13; Trimmed: 2858 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2858	0.0	0	2858
+
+
+=== Adapter FC20150701_1_BC26 ===
+
+Sequence: AACCATCCGCGAT; Type: anchored 5'; Length: 13; Trimmed: 3708 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	3706	0.0	0	3706
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC27 ===
+
+Sequence: ATCCGGAATCGAT; Type: anchored 5'; Length: 13; Trimmed: 2829 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2829	0.0	0	2829
+
+
+=== Adapter FC20150701_1_BC28 ===
+
+Sequence: TCGACCACTCGAT; Type: anchored 5'; Length: 13; Trimmed: 2797 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2795	0.0	0	2795
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC29 ===
+
+Sequence: CGAGGTTATCGAT; Type: anchored 5'; Length: 13; Trimmed: 1364 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	1364	0.0	0	1364
+
+
+=== Adapter FC20150701_1_BC30 ===
+
+Sequence: TCTTACACACGAT; Type: anchored 5'; Length: 13; Trimmed: 2111 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+13	2111	0.0	0	2111
+
+
+=== Adapter FC20150701_1_BC31 ===
+
+Sequence: TTCTCATTGAACGAT; Type: anchored 5'; Length: 15; Trimmed: 2337 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2337	0.0	0	2337
+
+
+=== Adapter FC20150701_1_BC32 ===
+
+Sequence: TCGCATCGTTCGAT; Type: anchored 5'; Length: 14; Trimmed: 2869 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2867	0.0	0	2867
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC41 ===
+
+Sequence: CTTGACACCGCGAT; Type: anchored 5'; Length: 14; Trimmed: 2709 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2707	0.0	0	2707
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC42 ===
+
+Sequence: TTGGAGGCCAGCGAT; Type: anchored 5'; Length: 15; Trimmed: 3211 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	3211	0.0	0	3211
+
+
+=== Adapter FC20150701_1_BC43 ===
+
+Sequence: TGGAGCTTCCTCGAT; Type: anchored 5'; Length: 15; Trimmed: 2534 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2534	0.0	0	2534
+
+
+=== Adapter FC20150701_1_BC44 ===
+
+Sequence: TCAGTCCGAACGAT; Type: anchored 5'; Length: 14; Trimmed: 2463 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2463	0.0	0	2463
+
+
+=== Adapter FC20150701_1_BC45 ===
+
+Sequence: TAAGGCAACCACGAT; Type: anchored 5'; Length: 15; Trimmed: 2267 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2267	0.0	0	2267
+
+
+=== Adapter FC20150701_1_BC46 ===
+
+Sequence: TTCTAAGAGACGAT; Type: anchored 5'; Length: 14; Trimmed: 2113 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2112	0.0	0	2112
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC47 ===
+
+Sequence: TCCTAACATAACGAT; Type: anchored 5'; Length: 15; Trimmed: 2296 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2296	0.0	0	2296
+
+
+=== Adapter FC20150701_1_BC48 ===
+
+Sequence: CGGACAATGGCGAT; Type: anchored 5'; Length: 14; Trimmed: 2733 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2732	0.0	0	2732
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC49 ===
+
+Sequence: TTGAGCCTATTCGAT; Type: anchored 5'; Length: 15; Trimmed: 1839 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	1839	0.0	0	1839
+
+
+=== Adapter FC20150701_1_BC50 ===
+
+Sequence: CCGCATGGAACGAT; Type: anchored 5'; Length: 14; Trimmed: 1047 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	1046	0.0	0	1046
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC51 ===
+
+Sequence: CTGGCAATCCTCGAT; Type: anchored 5'; Length: 15; Trimmed: 2024 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2024	0.0	0	2024
+
+
+=== Adapter FC20150701_1_BC52 ===
+
+Sequence: CCGGAGAATCGCGAT; Type: anchored 5'; Length: 15; Trimmed: 1400 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	1400	0.0	0	1400
+
+
+=== Adapter FC20150701_1_BC53 ===
+
+Sequence: TCCACCTCCTCGAT; Type: anchored 5'; Length: 14; Trimmed: 2425 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2423	0.0	0	2423
+15	2	0.0	0	2
+
+
+=== Adapter FC20150701_1_BC54 ===
+
+Sequence: TCTGGCAACGGCGAT; Type: anchored 5'; Length: 15; Trimmed: 4154 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	4154	0.0	0	4154
+
+
+=== Adapter FC20150701_1_BC55 ===
+
+Sequence: TCCTAGAACACGAT; Type: anchored 5'; Length: 14; Trimmed: 2082 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2081	0.0	0	2081
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC56 ===
+
+Sequence: TCCTTGATGTTCGAT; Type: anchored 5'; Length: 15; Trimmed: 2023 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2023	0.0	0	2023
+
+
+=== Adapter FC20150701_1_BC57 ===
+
+Sequence: TCTAGCTCTTCGAT; Type: anchored 5'; Length: 14; Trimmed: 2270 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	2269	0.0	0	2269
+15	1	0.0	0	1
+
+
+=== Adapter FC20150701_1_BC58 ===
+
+Sequence: TCACTCGGATCGAT; Type: anchored 5'; Length: 14; Trimmed: 1791 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	1791	0.0	0	1791
+
+
+=== Adapter FC20150701_1_BC59 ===
+
+Sequence: TTCCTGCTTCACGAT; Type: anchored 5'; Length: 15; Trimmed: 2302 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2302	0.0	0	2302
+
+
+=== Adapter FC20150701_1_BC60 ===
+
+Sequence: CCTTAGAGTTCGAT; Type: anchored 5'; Length: 14; Trimmed: 1285 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	1285	0.0	0	1285
+
+
+=== Adapter FC20150701_1_BC61 ===
+
+Sequence: CTGAGTTCCGACGAT; Type: anchored 5'; Length: 15; Trimmed: 2281 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2281	0.0	0	2281
+
+
+=== Adapter FC20150701_1_BC62 ===
+
+Sequence: TCCTGGCACATCGAT; Type: anchored 5'; Length: 15; Trimmed: 3170 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	3170	0.0	0	3170
+
+
+=== Adapter FC20150701_1_BC63 ===
+
+Sequence: CCGCAATCATCGAT; Type: anchored 5'; Length: 14; Trimmed: 1432 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+14	1432	0.0	0	1432
+
+
+=== Adapter FC20150701_1_BC64 ===
+
+Sequence: TTCCTACCAGTCGAT; Type: anchored 5'; Length: 15; Trimmed: 2305 times
+
+No. of allowed errors: 0
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+15	2305	0.0	0	2305
+Processing sample FC20150701_1_BC09
+Read1 before filtering:
+total reads: 1735
+total bases: 195463
+Q20 bases: 158780(81.2328%)
+Q30 bases: 6215(3.17963%)
+
+Read1 after filtering:
+total reads: 1485
+total bases: 160981
+Q20 bases: 136166(84.5851%)
+Q30 bases: 5658(3.5147%)
+
+Filtering result:
+reads passed filter: 1485
+reads failed due to low quality: 133
+reads failed due to too many N: 0
+reads failed due to too short: 117
+reads with adapter trimmed: 1026
+bases trimmed due to adapters: 15088
+
+JSON report: course/verified/samples/FC20150701_1_BC09/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC09/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC09.R1.fq.gz -o course/verified/samples/FC20150701_1_BC09/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC09/trim_qc.html -j course/verified/samples/FC20150701_1_BC09/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::8.058*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::8.059*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::8.596*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::8.654*1.01] mapped 1485 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC09\tSM:FC20150701_1_BC09\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC09/R1.fq.gz
+[M::main] Real time: 8.680 sec; CPU: 8.787 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC10
+Read1 before filtering:
+total reads: 1942
+total bases: 220191
+Q20 bases: 179897(81.7004%)
+Q30 bases: 7854(3.5669%)
+
+Read1 after filtering:
+total reads: 1692
+total bases: 183847
+Q20 bases: 155837(84.7645%)
+Q30 bases: 7193(3.91249%)
+
+Filtering result:
+reads passed filter: 1692
+reads failed due to low quality: 127
+reads failed due to too many N: 0
+reads failed due to too short: 123
+reads with adapter trimmed: 1122
+bases trimmed due to adapters: 16362
+
+JSON report: course/verified/samples/FC20150701_1_BC10/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC10/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC10.R1.fq.gz -o course/verified/samples/FC20150701_1_BC10/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC10/trim_qc.html -j course/verified/samples/FC20150701_1_BC10/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::3.744*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::3.744*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.223*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.265*1.02] mapped 1692 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC10\tSM:FC20150701_1_BC10\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC10/R1.fq.gz
+[M::main] Real time: 4.292 sec; CPU: 4.371 sec; Peak RSS: 3.048 GB
+Processing sample FC20150701_1_BC11
+Read1 before filtering:
+total reads: 2140
+total bases: 244382
+Q20 bases: 201241(82.3469%)
+Q30 bases: 9036(3.69749%)
+
+Read1 after filtering:
+total reads: 1870
+total bases: 204397
+Q20 bases: 174906(85.5717%)
+Q30 bases: 8288(4.05485%)
+
+Filtering result:
+reads passed filter: 1870
+reads failed due to low quality: 143
+reads failed due to too many N: 0
+reads failed due to too short: 127
+reads with adapter trimmed: 1240
+bases trimmed due to adapters: 17666
+
+JSON report: course/verified/samples/FC20150701_1_BC11/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC11/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC11.R1.fq.gz -o course/verified/samples/FC20150701_1_BC11/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC11/trim_qc.html -j course/verified/samples/FC20150701_1_BC11/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::3.770*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::3.770*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.272*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.342*1.04] mapped 1870 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC11\tSM:FC20150701_1_BC11\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC11/R1.fq.gz
+[M::main] Real time: 4.370 sec; CPU: 4.526 sec; Peak RSS: 3.050 GB
+Processing sample FC20150701_1_BC12
+Read1 before filtering:
+total reads: 3147
+total bases: 356645
+Q20 bases: 292238(81.9409%)
+Q30 bases: 12319(3.45414%)
+
+Read1 after filtering:
+total reads: 2717
+total bases: 297732
+Q20 bases: 253707(85.2132%)
+Q30 bases: 11430(3.83902%)
+
+Filtering result:
+reads passed filter: 2717
+reads failed due to low quality: 234
+reads failed due to too many N: 0
+reads failed due to too short: 196
+reads with adapter trimmed: 1759
+bases trimmed due to adapters: 26129
+
+JSON report: course/verified/samples/FC20150701_1_BC12/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC12/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC12.R1.fq.gz -o course/verified/samples/FC20150701_1_BC12/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC12/trim_qc.html -j course/verified/samples/FC20150701_1_BC12/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.207*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.208*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.753*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.831*1.03] mapped 2717 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC12\tSM:FC20150701_1_BC12\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC12/R1.fq.gz
+[M::main] Real time: 4.855 sec; CPU: 5.020 sec; Peak RSS: 3.051 GB
+Processing sample FC20150701_1_BC13
+Read1 before filtering:
+total reads: 1775
+total bases: 201486
+Q20 bases: 163670(81.2315%)
+Q30 bases: 6497(3.22454%)
+
+Read1 after filtering:
+total reads: 1524
+total bases: 165989
+Q20 bases: 141148(85.0346%)
+Q30 bases: 5905(3.55746%)
+
+Filtering result:
+reads passed filter: 1524
+reads failed due to low quality: 137
+reads failed due to too many N: 0
+reads failed due to too short: 114
+reads with adapter trimmed: 997
+bases trimmed due to adapters: 14504
+
+JSON report: course/verified/samples/FC20150701_1_BC13/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC13/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC13.R1.fq.gz -o course/verified/samples/FC20150701_1_BC13/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC13/trim_qc.html -j course/verified/samples/FC20150701_1_BC13/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.219*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.220*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.733*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.781*1.02] mapped 1524 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC13\tSM:FC20150701_1_BC13\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC13/R1.fq.gz
+[M::main] Real time: 4.806 sec; CPU: 4.914 sec; Peak RSS: 3.047 GB
+Processing sample FC20150701_1_BC14
+Read1 before filtering:
+total reads: 2657
+total bases: 301290
+Q20 bases: 248033(82.3237%)
+Q30 bases: 11002(3.65163%)
+
+Read1 after filtering:
+total reads: 2304
+total bases: 250234
+Q20 bases: 213913(85.4852%)
+Q30 bases: 9976(3.98667%)
+
+Filtering result:
+reads passed filter: 2304
+reads failed due to low quality: 174
+reads failed due to too many N: 0
+reads failed due to too short: 179
+reads with adapter trimmed: 1559
+bases trimmed due to adapters: 23743
+
+JSON report: course/verified/samples/FC20150701_1_BC14/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC14/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC14.R1.fq.gz -o course/verified/samples/FC20150701_1_BC14/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC14/trim_qc.html -j course/verified/samples/FC20150701_1_BC14/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.550*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.550*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.006*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.062*1.02] mapped 2304 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC14\tSM:FC20150701_1_BC14\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC14/R1.fq.gz
+[M::main] Real time: 5.089 sec; CPU: 5.205 sec; Peak RSS: 3.046 GB
+Processing sample FC20150701_1_BC15
+Read1 before filtering:
+total reads: 2077
+total bases: 235586
+Q20 bases: 193555(82.159%)
+Q30 bases: 7954(3.37626%)
+
+Read1 after filtering:
+total reads: 1790
+total bases: 195612
+Q20 bases: 167218(85.4845%)
+Q30 bases: 7310(3.73699%)
+
+Filtering result:
+reads passed filter: 1790
+reads failed due to low quality: 155
+reads failed due to too many N: 0
+reads failed due to too short: 132
+reads with adapter trimmed: 1213
+bases trimmed due to adapters: 18043
+
+JSON report: course/verified/samples/FC20150701_1_BC15/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC15/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC15.R1.fq.gz -o course/verified/samples/FC20150701_1_BC15/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC15/trim_qc.html -j course/verified/samples/FC20150701_1_BC15/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::3.868*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::3.869*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.413*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.468*1.03] mapped 1790 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC15\tSM:FC20150701_1_BC15\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC15/R1.fq.gz
+[M::main] Real time: 4.492 sec; CPU: 4.608 sec; Peak RSS: 3.048 GB
+Processing sample FC20150701_1_BC16
+Read1 before filtering:
+total reads: 1720
+total bases: 194129
+Q20 bases: 159201(82.0078%)
+Q30 bases: 6361(3.27669%)
+
+Read1 after filtering:
+total reads: 1494
+total bases: 161494
+Q20 bases: 137825(85.3437%)
+Q30 bases: 5840(3.61623%)
+
+Filtering result:
+reads passed filter: 1494
+reads failed due to low quality: 126
+reads failed due to too many N: 0
+reads failed due to too short: 100
+reads with adapter trimmed: 1032
+bases trimmed due to adapters: 15164
+
+JSON report: course/verified/samples/FC20150701_1_BC16/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC16/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC16.R1.fq.gz -o course/verified/samples/FC20150701_1_BC16/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC16/trim_qc.html -j course/verified/samples/FC20150701_1_BC16/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.481*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.481*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.037*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.076*1.01] mapped 1494 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC16\tSM:FC20150701_1_BC16\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC16/R1.fq.gz
+[M::main] Real time: 5.100 sec; CPU: 5.159 sec; Peak RSS: 3.047 GB
+Processing sample FC20150701_1_BC17
+Read1 before filtering:
+total reads: 1545
+total bases: 177825
+Q20 bases: 144911(81.4908%)
+Q30 bases: 5848(3.28863%)
+
+Read1 after filtering:
+total reads: 1360
+total bases: 148078
+Q20 bases: 125653(84.856%)
+Q30 bases: 5366(3.62377%)
+
+Filtering result:
+reads passed filter: 1360
+reads failed due to low quality: 104
+reads failed due to too many N: 0
+reads failed due to too short: 81
+reads with adapter trimmed: 899
+bases trimmed due to adapters: 13425
+
+JSON report: course/verified/samples/FC20150701_1_BC17/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC17/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC17.R1.fq.gz -o course/verified/samples/FC20150701_1_BC17/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC17/trim_qc.html -j course/verified/samples/FC20150701_1_BC17/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.682*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.683*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.152*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.195*1.01] mapped 1360 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC17\tSM:FC20150701_1_BC17\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC17/R1.fq.gz
+[M::main] Real time: 5.220 sec; CPU: 5.275 sec; Peak RSS: 3.048 GB
+Processing sample FC20150701_1_BC18
+Read1 before filtering:
+total reads: 1547
+total bases: 175980
+Q20 bases: 143401(81.4871%)
+Q30 bases: 5965(3.38959%)
+
+Read1 after filtering:
+total reads: 1329
+total bases: 145170
+Q20 bases: 123464(85.0479%)
+Q30 bases: 5430(3.74044%)
+
+Filtering result:
+reads passed filter: 1329
+reads failed due to low quality: 118
+reads failed due to too many N: 0
+reads failed due to too short: 100
+reads with adapter trimmed: 885
+bases trimmed due to adapters: 13198
+
+JSON report: course/verified/samples/FC20150701_1_BC18/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC18/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC18.R1.fq.gz -o course/verified/samples/FC20150701_1_BC18/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC18/trim_qc.html -j course/verified/samples/FC20150701_1_BC18/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.306*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.306*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.832*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.876*1.01] mapped 1329 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC18\tSM:FC20150701_1_BC18\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC18/R1.fq.gz
+[M::main] Real time: 4.901 sec; CPU: 4.974 sec; Peak RSS: 3.049 GB
+Processing sample FC20150701_1_BC19
+Read1 before filtering:
+total reads: 1882
+total bases: 215459
+Q20 bases: 176457(81.8982%)
+Q30 bases: 6875(3.19086%)
+
+Read1 after filtering:
+total reads: 1649
+total bases: 180532
+Q20 bases: 153340(84.9379%)
+Q30 bases: 6263(3.46919%)
+
+Filtering result:
+reads passed filter: 1649
+reads failed due to low quality: 115
+reads failed due to too many N: 0
+reads failed due to too short: 118
+reads with adapter trimmed: 1096
+bases trimmed due to adapters: 16086
+
+JSON report: course/verified/samples/FC20150701_1_BC19/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC19/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC19.R1.fq.gz -o course/verified/samples/FC20150701_1_BC19/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC19/trim_qc.html -j course/verified/samples/FC20150701_1_BC19/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.557*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.558*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.048*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.109*1.02] mapped 1649 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC19\tSM:FC20150701_1_BC19\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC19/R1.fq.gz
+[M::main] Real time: 5.133 sec; CPU: 5.259 sec; Peak RSS: 3.054 GB
+Processing sample FC20150701_1_BC20
+Read1 before filtering:
+total reads: 2299
+total bases: 261169
+Q20 bases: 214989(82.318%)
+Q30 bases: 8744(3.34802%)
+
+Read1 after filtering:
+total reads: 1999
+total bases: 218681
+Q20 bases: 186922(85.477%)
+Q30 bases: 8033(3.67339%)
+
+Filtering result:
+reads passed filter: 1999
+reads failed due to low quality: 151
+reads failed due to too many N: 0
+reads failed due to too short: 149
+reads with adapter trimmed: 1332
+bases trimmed due to adapters: 19215
+
+JSON report: course/verified/samples/FC20150701_1_BC20/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC20/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC20.R1.fq.gz -o course/verified/samples/FC20150701_1_BC20/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC20/trim_qc.html -j course/verified/samples/FC20150701_1_BC20/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::3.768*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::3.769*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.251*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.302*1.02] mapped 1999 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC20\tSM:FC20150701_1_BC20\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC20/R1.fq.gz
+[M::main] Real time: 4.330 sec; CPU: 4.428 sec; Peak RSS: 3.048 GB
+Processing sample FC20150701_1_BC21
+Read1 before filtering:
+total reads: 2475
+total bases: 284875
+Q20 bases: 235641(82.7173%)
+Q30 bases: 10015(3.51558%)
+
+Read1 after filtering:
+total reads: 2183
+total bases: 240270
+Q20 bases: 205711(85.6166%)
+Q30 bases: 9182(3.82153%)
+
+Filtering result:
+reads passed filter: 2183
+reads failed due to low quality: 154
+reads failed due to too many N: 0
+reads failed due to too short: 138
+reads with adapter trimmed: 1479
+bases trimmed due to adapters: 21538
+
+JSON report: course/verified/samples/FC20150701_1_BC21/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC21/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC21.R1.fq.gz -o course/verified/samples/FC20150701_1_BC21/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC21/trim_qc.html -j course/verified/samples/FC20150701_1_BC21/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.286*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.287*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.798*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.875*1.03] mapped 2183 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC21\tSM:FC20150701_1_BC21\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC21/R1.fq.gz
+[M::main] Real time: 4.902 sec; CPU: 5.056 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC22
+Read1 before filtering:
+total reads: 3164
+total bases: 361451
+Q20 bases: 294052(81.3532%)
+Q30 bases: 11316(3.13071%)
+
+Read1 after filtering:
+total reads: 2743
+total bases: 302042
+Q20 bases: 255995(84.7548%)
+Q30 bases: 10473(3.4674%)
+
+Filtering result:
+reads passed filter: 2743
+reads failed due to low quality: 243
+reads failed due to too many N: 0
+reads failed due to too short: 178
+reads with adapter trimmed: 1746
+bases trimmed due to adapters: 24989
+
+JSON report: course/verified/samples/FC20150701_1_BC22/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC22/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC22.R1.fq.gz -o course/verified/samples/FC20150701_1_BC22/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC22/trim_qc.html -j course/verified/samples/FC20150701_1_BC22/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.787*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.787*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.295*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.392*1.04] mapped 2743 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC22\tSM:FC20150701_1_BC22\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC22/R1.fq.gz
+[M::main] Real time: 5.419 sec; CPU: 5.646 sec; Peak RSS: 3.053 GB
+Processing sample FC20150701_1_BC23
+Read1 before filtering:
+total reads: 1429
+total bases: 159990
+Q20 bases: 130662(81.6689%)
+Q30 bases: 5327(3.32958%)
+
+Read1 after filtering:
+total reads: 1222
+total bases: 131853
+Q20 bases: 112226(85.1145%)
+Q30 bases: 4850(3.67834%)
+
+Filtering result:
+reads passed filter: 1222
+reads failed due to low quality: 102
+reads failed due to too many N: 0
+reads failed due to too short: 105
+reads with adapter trimmed: 808
+bases trimmed due to adapters: 12466
+
+JSON report: course/verified/samples/FC20150701_1_BC23/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC23/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC23.R1.fq.gz -o course/verified/samples/FC20150701_1_BC23/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC23/trim_qc.html -j course/verified/samples/FC20150701_1_BC23/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.335*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.336*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.858*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.902*1.02] mapped 1222 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC23\tSM:FC20150701_1_BC23\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC23/R1.fq.gz
+[M::main] Real time: 4.933 sec; CPU: 5.020 sec; Peak RSS: 3.046 GB
+Processing sample FC20150701_1_BC24
+Read1 before filtering:
+total reads: 1765
+total bases: 198180
+Q20 bases: 162252(81.871%)
+Q30 bases: 6560(3.31012%)
+
+Read1 after filtering:
+total reads: 1517
+total bases: 164990
+Q20 bases: 140482(85.1458%)
+Q30 bases: 5982(3.62567%)
+
+Filtering result:
+reads passed filter: 1517
+reads failed due to low quality: 130
+reads failed due to too many N: 0
+reads failed due to too short: 118
+reads with adapter trimmed: 986
+bases trimmed due to adapters: 14625
+
+JSON report: course/verified/samples/FC20150701_1_BC24/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC24/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC24.R1.fq.gz -o course/verified/samples/FC20150701_1_BC24/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC24/trim_qc.html -j course/verified/samples/FC20150701_1_BC24/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.249*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.250*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.787*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.837*1.02] mapped 1517 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC24\tSM:FC20150701_1_BC24\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC24/R1.fq.gz
+[M::main] Real time: 5.862 sec; CPU: 5.950 sec; Peak RSS: 3.045 GB
+Processing sample FC20150701_1_BC25
+Read1 before filtering:
+total reads: 2858
+total bases: 325989
+Q20 bases: 266439(81.7325%)
+Q30 bases: 11189(3.43232%)
+
+Read1 after filtering:
+total reads: 2482
+total bases: 271843
+Q20 bases: 230832(84.9137%)
+Q30 bases: 10286(3.7838%)
+
+Filtering result:
+reads passed filter: 2482
+reads failed due to low quality: 193
+reads failed due to too many N: 0
+reads failed due to too short: 183
+reads with adapter trimmed: 1642
+bases trimmed due to adapters: 24213
+
+JSON report: course/verified/samples/FC20150701_1_BC25/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC25/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC25.R1.fq.gz -o course/verified/samples/FC20150701_1_BC25/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC25/trim_qc.html -j course/verified/samples/FC20150701_1_BC25/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.552*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.552*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.049*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.118*1.03] mapped 2482 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC25\tSM:FC20150701_1_BC25\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC25/R1.fq.gz
+[M::main] Real time: 5.143 sec; CPU: 5.302 sec; Peak RSS: 3.050 GB
+Processing sample FC20150701_1_BC26
+Read1 before filtering:
+total reads: 3708
+total bases: 425658
+Q20 bases: 343084(80.6009%)
+Q30 bases: 12944(3.04094%)
+
+Read1 after filtering:
+total reads: 3221
+total bases: 354323
+Q20 bases: 297437(83.9452%)
+Q30 bases: 11866(3.34892%)
+
+Filtering result:
+reads passed filter: 3221
+reads failed due to low quality: 281
+reads failed due to too many N: 0
+reads failed due to too short: 206
+reads with adapter trimmed: 2057
+bases trimmed due to adapters: 29816
+
+JSON report: course/verified/samples/FC20150701_1_BC26/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC26/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC26.R1.fq.gz -o course/verified/samples/FC20150701_1_BC26/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC26/trim_qc.html -j course/verified/samples/FC20150701_1_BC26/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.310*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.312*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.845*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.956*1.04] mapped 3221 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC26\tSM:FC20150701_1_BC26\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC26/R1.fq.gz
+[M::main] Real time: 5.983 sec; CPU: 6.243 sec; Peak RSS: 3.054 GB
+Processing sample FC20150701_1_BC27
+Read1 before filtering:
+total reads: 2829
+total bases: 323044
+Q20 bases: 263479(81.5613%)
+Q30 bases: 10583(3.27602%)
+
+Read1 after filtering:
+total reads: 2479
+total bases: 269778
+Q20 bases: 228674(84.7638%)
+Q30 bases: 9721(3.60333%)
+
+Filtering result:
+reads passed filter: 2479
+reads failed due to low quality: 198
+reads failed due to too many N: 0
+reads failed due to too short: 152
+reads with adapter trimmed: 1642
+bases trimmed due to adapters: 23632
+
+JSON report: course/verified/samples/FC20150701_1_BC27/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC27/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC27.R1.fq.gz -o course/verified/samples/FC20150701_1_BC27/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC27/trim_qc.html -j course/verified/samples/FC20150701_1_BC27/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.780*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.782*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.330*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.413*1.04] mapped 2479 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC27\tSM:FC20150701_1_BC27\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC27/R1.fq.gz
+[M::main] Real time: 5.448 sec; CPU: 5.645 sec; Peak RSS: 3.051 GB
+Processing sample FC20150701_1_BC28
+Read1 before filtering:
+total reads: 2797
+total bases: 318829
+Q20 bases: 259882(81.5114%)
+Q30 bases: 10821(3.39398%)
+
+Read1 after filtering:
+total reads: 2426
+total bases: 265052
+Q20 bases: 224597(84.737%)
+Q30 bases: 9855(3.71814%)
+
+Filtering result:
+reads passed filter: 2426
+reads failed due to low quality: 202
+reads failed due to too many N: 0
+reads failed due to too short: 169
+reads with adapter trimmed: 1632
+bases trimmed due to adapters: 23909
+
+JSON report: course/verified/samples/FC20150701_1_BC28/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC28/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC28.R1.fq.gz -o course/verified/samples/FC20150701_1_BC28/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC28/trim_qc.html -j course/verified/samples/FC20150701_1_BC28/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.853*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.855*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.489*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.564*1.03] mapped 2426 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC28\tSM:FC20150701_1_BC28\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC28/R1.fq.gz
+[M::main] Real time: 5.593 sec; CPU: 5.747 sec; Peak RSS: 3.047 GB
+Processing sample FC20150701_1_BC29
+Read1 before filtering:
+total reads: 1364
+total bases: 155210
+Q20 bases: 127332(82.0385%)
+Q30 bases: 5183(3.33935%)
+
+Read1 after filtering:
+total reads: 1170
+total bases: 128275
+Q20 bases: 109516(85.376%)
+Q30 bases: 4758(3.70922%)
+
+Filtering result:
+reads passed filter: 1170
+reads failed due to low quality: 101
+reads failed due to too many N: 0
+reads failed due to too short: 93
+reads with adapter trimmed: 794
+bases trimmed due to adapters: 11581
+
+JSON report: course/verified/samples/FC20150701_1_BC29/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC29/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC29.R1.fq.gz -o course/verified/samples/FC20150701_1_BC29/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC29/trim_qc.html -j course/verified/samples/FC20150701_1_BC29/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.398*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.399*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.959*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.003*1.01] mapped 1170 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC29\tSM:FC20150701_1_BC29\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC29/R1.fq.gz
+[M::main] Real time: 5.032 sec; CPU: 5.105 sec; Peak RSS: 3.049 GB
+Processing sample FC20150701_1_BC30
+Read1 before filtering:
+total reads: 2111
+total bases: 241833
+Q20 bases: 196989(81.4566%)
+Q30 bases: 7786(3.21958%)
+
+Read1 after filtering:
+total reads: 1833
+total bases: 201240
+Q20 bases: 170439(84.6944%)
+Q30 bases: 7089(3.52266%)
+
+Filtering result:
+reads passed filter: 1833
+reads failed due to low quality: 147
+reads failed due to too many N: 0
+reads failed due to too short: 131
+reads with adapter trimmed: 1215
+bases trimmed due to adapters: 18028
+
+JSON report: course/verified/samples/FC20150701_1_BC30/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC30/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC30.R1.fq.gz -o course/verified/samples/FC20150701_1_BC30/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC30/trim_qc.html -j course/verified/samples/FC20150701_1_BC30/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.501*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.502*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.033*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.094*1.03] mapped 1833 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC30\tSM:FC20150701_1_BC30\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC30/R1.fq.gz
+[M::main] Real time: 5.122 sec; CPU: 5.254 sec; Peak RSS: 3.049 GB
+Processing sample FC20150701_1_BC31
+Read1 before filtering:
+total reads: 2337
+total bases: 269509
+Q20 bases: 222374(82.5108%)
+Q30 bases: 8739(3.24256%)
+
+Read1 after filtering:
+total reads: 2084
+total bases: 228491
+Q20 bases: 194573(85.1557%)
+Q30 bases: 7974(3.48985%)
+
+Filtering result:
+reads passed filter: 2084
+reads failed due to low quality: 125
+reads failed due to too many N: 0
+reads failed due to too short: 128
+reads with adapter trimmed: 1368
+bases trimmed due to adapters: 20010
+
+JSON report: course/verified/samples/FC20150701_1_BC31/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC31/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC31.R1.fq.gz -o course/verified/samples/FC20150701_1_BC31/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC31/trim_qc.html -j course/verified/samples/FC20150701_1_BC31/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.349*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.350*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.895*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.963*1.02] mapped 2084 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC31\tSM:FC20150701_1_BC31\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC31/R1.fq.gz
+[M::main] Real time: 5.990 sec; CPU: 6.131 sec; Peak RSS: 3.054 GB
+Processing sample FC20150701_1_BC32
+Read1 before filtering:
+total reads: 2869
+total bases: 330489
+Q20 bases: 272006(82.3041%)
+Q30 bases: 10555(3.19375%)
+
+Read1 after filtering:
+total reads: 2525
+total bases: 278021
+Q20 bases: 237122(85.2892%)
+Q30 bases: 9644(3.4688%)
+
+Filtering result:
+reads passed filter: 2525
+reads failed due to low quality: 195
+reads failed due to too many N: 0
+reads failed due to too short: 149
+reads with adapter trimmed: 1703
+bases trimmed due to adapters: 24450
+
+JSON report: course/verified/samples/FC20150701_1_BC32/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC32/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC32.R1.fq.gz -o course/verified/samples/FC20150701_1_BC32/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC32/trim_qc.html -j course/verified/samples/FC20150701_1_BC32/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.611*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.611*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.103*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.185*1.03] mapped 2525 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC32\tSM:FC20150701_1_BC32\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC32/R1.fq.gz
+[M::main] Real time: 5.215 sec; CPU: 5.364 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC41
+Read1 before filtering:
+total reads: 2709
+total bases: 305716
+Q20 bases: 248559(81.3039%)
+Q30 bases: 9601(3.1405%)
+
+Read1 after filtering:
+total reads: 2331
+total bases: 253620
+Q20 bases: 214674(84.644%)
+Q30 bases: 8682(3.42323%)
+
+Filtering result:
+reads passed filter: 2331
+reads failed due to low quality: 196
+reads failed due to too many N: 0
+reads failed due to too short: 182
+reads with adapter trimmed: 1538
+bases trimmed due to adapters: 22891
+
+JSON report: course/verified/samples/FC20150701_1_BC41/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC41/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC41.R1.fq.gz -o course/verified/samples/FC20150701_1_BC41/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC41/trim_qc.html -j course/verified/samples/FC20150701_1_BC41/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::3.986*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::3.986*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.462*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.540*1.04] mapped 2331 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC41\tSM:FC20150701_1_BC41\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC41/R1.fq.gz
+[M::main] Real time: 4.567 sec; CPU: 4.746 sec; Peak RSS: 3.051 GB
+Processing sample FC20150701_1_BC42
+Read1 before filtering:
+total reads: 3211
+total bases: 373142
+Q20 bases: 306000(82.0063%)
+Q30 bases: 12318(3.30116%)
+
+Read1 after filtering:
+total reads: 2855
+total bases: 315559
+Q20 bases: 267422(84.7455%)
+Q30 bases: 11296(3.57968%)
+
+Filtering result:
+reads passed filter: 2855
+reads failed due to low quality: 198
+reads failed due to too many N: 0
+reads failed due to too short: 158
+reads with adapter trimmed: 1903
+bases trimmed due to adapters: 27682
+
+JSON report: course/verified/samples/FC20150701_1_BC42/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC42/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC42.R1.fq.gz -o course/verified/samples/FC20150701_1_BC42/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC42/trim_qc.html -j course/verified/samples/FC20150701_1_BC42/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.371*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.371*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.811*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.893*1.04] mapped 2855 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC42\tSM:FC20150701_1_BC42\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC42/R1.fq.gz
+[M::main] Real time: 4.922 sec; CPU: 5.112 sec; Peak RSS: 3.053 GB
+Processing sample FC20150701_1_BC43
+Read1 before filtering:
+total reads: 2534
+total bases: 293006
+Q20 bases: 241005(82.2526%)
+Q30 bases: 9648(3.29277%)
+
+Read1 after filtering:
+total reads: 2251
+total bases: 246863
+Q20 bases: 209753(84.9674%)
+Q30 bases: 8790(3.56068%)
+
+Filtering result:
+reads passed filter: 2251
+reads failed due to low quality: 149
+reads failed due to too many N: 0
+reads failed due to too short: 134
+reads with adapter trimmed: 1504
+bases trimmed due to adapters: 22499
+
+JSON report: course/verified/samples/FC20150701_1_BC43/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC43/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC43.R1.fq.gz -o course/verified/samples/FC20150701_1_BC43/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC43/trim_qc.html -j course/verified/samples/FC20150701_1_BC43/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.373*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.374*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.901*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.998*1.04] mapped 2251 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC43\tSM:FC20150701_1_BC43\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC43/R1.fq.gz
+[M::main] Real time: 6.026 sec; CPU: 6.242 sec; Peak RSS: 3.053 GB
+Processing sample FC20150701_1_BC44
+Read1 before filtering:
+total reads: 2463
+total bases: 283073
+Q20 bases: 231249(81.6924%)
+Q30 bases: 8830(3.11934%)
+
+Read1 after filtering:
+total reads: 2167
+total bases: 237350
+Q20 bases: 201276(84.8013%)
+Q30 bases: 8043(3.38867%)
+
+Filtering result:
+reads passed filter: 2167
+reads failed due to low quality: 165
+reads failed due to too many N: 0
+reads failed due to too short: 131
+reads with adapter trimmed: 1416
+bases trimmed due to adapters: 20358
+
+JSON report: course/verified/samples/FC20150701_1_BC44/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC44/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC44.R1.fq.gz -o course/verified/samples/FC20150701_1_BC44/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC44/trim_qc.html -j course/verified/samples/FC20150701_1_BC44/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.555*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.556*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.052*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.157*1.04] mapped 2167 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC44\tSM:FC20150701_1_BC44\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC44/R1.fq.gz
+[M::main] Real time: 5.185 sec; CPU: 5.416 sec; Peak RSS: 3.050 GB
+Processing sample FC20150701_1_BC45
+Read1 before filtering:
+total reads: 2267
+total bases: 255164
+Q20 bases: 207046(81.1423%)
+Q30 bases: 7924(3.10545%)
+
+Read1 after filtering:
+total reads: 1943
+total bases: 210193
+Q20 bases: 177554(84.4719%)
+Q30 bases: 7265(3.45635%)
+
+Filtering result:
+reads passed filter: 1943
+reads failed due to low quality: 174
+reads failed due to too many N: 0
+reads failed due to too short: 150
+reads with adapter trimmed: 1351
+bases trimmed due to adapters: 19718
+
+JSON report: course/verified/samples/FC20150701_1_BC45/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC45/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC45.R1.fq.gz -o course/verified/samples/FC20150701_1_BC45/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC45/trim_qc.html -j course/verified/samples/FC20150701_1_BC45/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.053*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.054*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.540*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.597*1.03] mapped 1943 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC45\tSM:FC20150701_1_BC45\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC45/R1.fq.gz
+[M::main] Real time: 4.622 sec; CPU: 4.764 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC46
+Read1 before filtering:
+total reads: 2113
+total bases: 240540
+Q20 bases: 197155(81.9635%)
+Q30 bases: 8447(3.51168%)
+
+Read1 after filtering:
+total reads: 1825
+total bases: 198758
+Q20 bases: 169750(85.4054%)
+Q30 bases: 7719(3.88362%)
+
+Filtering result:
+reads passed filter: 1825
+reads failed due to low quality: 160
+reads failed due to too many N: 0
+reads failed due to too short: 128
+reads with adapter trimmed: 1249
+bases trimmed due to adapters: 18344
+
+JSON report: course/verified/samples/FC20150701_1_BC46/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC46/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC46.R1.fq.gz -o course/verified/samples/FC20150701_1_BC46/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC46/trim_qc.html -j course/verified/samples/FC20150701_1_BC46/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.460*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.461*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.968*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.029*1.03] mapped 1825 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC46\tSM:FC20150701_1_BC46\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC46/R1.fq.gz
+[M::main] Real time: 5.054 sec; CPU: 5.185 sec; Peak RSS: 3.049 GB
+Processing sample FC20150701_1_BC47
+Read1 before filtering:
+total reads: 2296
+total bases: 259416
+Q20 bases: 210724(81.2301%)
+Q30 bases: 8016(3.09002%)
+
+Read1 after filtering:
+total reads: 1982
+total bases: 214201
+Q20 bases: 181241(84.6126%)
+Q30 bases: 7329(3.42155%)
+
+Filtering result:
+reads passed filter: 1982
+reads failed due to low quality: 169
+reads failed due to too many N: 0
+reads failed due to too short: 145
+reads with adapter trimmed: 1326
+bases trimmed due to adapters: 19848
+
+JSON report: course/verified/samples/FC20150701_1_BC47/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC47/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC47.R1.fq.gz -o course/verified/samples/FC20150701_1_BC47/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC47/trim_qc.html -j course/verified/samples/FC20150701_1_BC47/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.036*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.038*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.601*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.665*1.02] mapped 1982 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC47\tSM:FC20150701_1_BC47\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC47/R1.fq.gz
+[M::main] Real time: 5.690 sec; CPU: 5.804 sec; Peak RSS: 3.049 GB
+Processing sample FC20150701_1_BC48
+Read1 before filtering:
+total reads: 2733
+total bases: 314551
+Q20 bases: 255793(81.32%)
+Q30 bases: 10058(3.19757%)
+
+Read1 after filtering:
+total reads: 2366
+total bases: 260808
+Q20 bases: 221004(84.7382%)
+Q30 bases: 9256(3.54897%)
+
+Filtering result:
+reads passed filter: 2366
+reads failed due to low quality: 212
+reads failed due to too many N: 0
+reads failed due to too short: 155
+reads with adapter trimmed: 1530
+bases trimmed due to adapters: 22465
+
+JSON report: course/verified/samples/FC20150701_1_BC48/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC48/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC48.R1.fq.gz -o course/verified/samples/FC20150701_1_BC48/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC48/trim_qc.html -j course/verified/samples/FC20150701_1_BC48/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.171*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.172*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.622*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.701*1.04] mapped 2366 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC48\tSM:FC20150701_1_BC48\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC48/R1.fq.gz
+[M::main] Real time: 4.726 sec; CPU: 4.905 sec; Peak RSS: 3.053 GB
+Processing sample FC20150701_1_BC49
+Read1 before filtering:
+total reads: 1839
+total bases: 211161
+Q20 bases: 174032(82.4167%)
+Q30 bases: 7183(3.40167%)
+
+Read1 after filtering:
+total reads: 1619
+total bases: 178070
+Q20 bases: 152132(85.4338%)
+Q30 bases: 6603(3.70809%)
+
+Filtering result:
+reads passed filter: 1619
+reads failed due to low quality: 111
+reads failed due to too many N: 0
+reads failed due to too short: 109
+reads with adapter trimmed: 1098
+bases trimmed due to adapters: 15691
+
+JSON report: course/verified/samples/FC20150701_1_BC49/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC49/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC49.R1.fq.gz -o course/verified/samples/FC20150701_1_BC49/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC49/trim_qc.html -j course/verified/samples/FC20150701_1_BC49/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.084*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.086*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.701*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.752*1.02] mapped 1619 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC49\tSM:FC20150701_1_BC49\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC49/R1.fq.gz
+[M::main] Real time: 5.778 sec; CPU: 5.881 sec; Peak RSS: 3.048 GB
+Processing sample FC20150701_1_BC50
+Read1 before filtering:
+total reads: 1047
+total bases: 119324
+Q20 bases: 97410(81.6349%)
+Q30 bases: 3790(3.17623%)
+
+Read1 after filtering:
+total reads: 929
+total bases: 100502
+Q20 bases: 84954(84.5297%)
+Q30 bases: 3496(3.47854%)
+
+Filtering result:
+reads passed filter: 929
+reads failed due to low quality: 57
+reads failed due to too many N: 0
+reads failed due to too short: 61
+reads with adapter trimmed: 628
+bases trimmed due to adapters: 9023
+
+JSON report: course/verified/samples/FC20150701_1_BC50/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC50/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC50.R1.fq.gz -o course/verified/samples/FC20150701_1_BC50/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC50/trim_qc.html -j course/verified/samples/FC20150701_1_BC50/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.327*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.328*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.934*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.962*1.01] mapped 929 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC50\tSM:FC20150701_1_BC50\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC50/R1.fq.gz
+[M::main] Real time: 4.987 sec; CPU: 5.036 sec; Peak RSS: 3.046 GB
+Processing sample FC20150701_1_BC51
+Read1 before filtering:
+total reads: 2024
+total bases: 232286
+Q20 bases: 189597(81.6222%)
+Q30 bases: 7813(3.36353%)
+
+Read1 after filtering:
+total reads: 1780
+total bases: 194050
+Q20 bases: 164388(84.7142%)
+Q30 bases: 7150(3.68462%)
+
+Filtering result:
+reads passed filter: 1780
+reads failed due to low quality: 132
+reads failed due to too many N: 0
+reads failed due to too short: 112
+reads with adapter trimmed: 1196
+bases trimmed due to adapters: 17204
+
+JSON report: course/verified/samples/FC20150701_1_BC51/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC51/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC51.R1.fq.gz -o course/verified/samples/FC20150701_1_BC51/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC51/trim_qc.html -j course/verified/samples/FC20150701_1_BC51/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::6.177*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::6.177*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::7.108*0.99] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::7.172*1.02] mapped 1780 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC51\tSM:FC20150701_1_BC51\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC51/R1.fq.gz
+[M::main] Real time: 7.199 sec; CPU: 7.308 sec; Peak RSS: 3.047 GB
+Processing sample FC20150701_1_BC52
+Read1 before filtering:
+total reads: 1400
+total bases: 161262
+Q20 bases: 131224(81.3732%)
+Q30 bases: 4879(3.02551%)
+
+Read1 after filtering:
+total reads: 1255
+total bases: 136576
+Q20 bases: 114602(83.9108%)
+Q30 bases: 4434(3.24654%)
+
+Filtering result:
+reads passed filter: 1255
+reads failed due to low quality: 68
+reads failed due to too many N: 0
+reads failed due to too short: 77
+reads with adapter trimmed: 856
+bases trimmed due to adapters: 12220
+
+JSON report: course/verified/samples/FC20150701_1_BC52/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC52/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC52.R1.fq.gz -o course/verified/samples/FC20150701_1_BC52/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC52/trim_qc.html -j course/verified/samples/FC20150701_1_BC52/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.516*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.517*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::6.098*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::6.147*1.02] mapped 1255 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC52\tSM:FC20150701_1_BC52\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC52/R1.fq.gz
+[M::main] Real time: 6.178 sec; CPU: 6.284 sec; Peak RSS: 3.050 GB
+Processing sample FC20150701_1_BC53
+Read1 before filtering:
+total reads: 2425
+total bases: 279611
+Q20 bases: 226364(80.9568%)
+Q30 bases: 8352(2.98701%)
+
+Read1 after filtering:
+total reads: 2112
+total bases: 232830
+Q20 bases: 195599(84.0094%)
+Q30 bases: 7623(3.27406%)
+
+Filtering result:
+reads passed filter: 2112
+reads failed due to low quality: 174
+reads failed due to too many N: 0
+reads failed due to too short: 139
+reads with adapter trimmed: 1457
+bases trimmed due to adapters: 20583
+
+JSON report: course/verified/samples/FC20150701_1_BC53/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC53/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC53.R1.fq.gz -o course/verified/samples/FC20150701_1_BC53/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC53/trim_qc.html -j course/verified/samples/FC20150701_1_BC53/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.067*0.99] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.069*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.630*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.694*1.03] mapped 2112 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC53\tSM:FC20150701_1_BC53\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC53/R1.fq.gz
+[M::main] Real time: 4.720 sec; CPU: 4.856 sec; Peak RSS: 3.048 GB
+Processing sample FC20150701_1_BC54
+Read1 before filtering:
+total reads: 4154
+total bases: 470169
+Q20 bases: 384015(81.676%)
+Q30 bases: 15306(3.25543%)
+
+Read1 after filtering:
+total reads: 3583
+total bases: 390757
+Q20 bases: 331799(84.9119%)
+Q30 bases: 13968(3.5746%)
+
+Filtering result:
+reads passed filter: 3583
+reads failed due to low quality: 304
+reads failed due to too many N: 0
+reads failed due to too short: 267
+reads with adapter trimmed: 2371
+bases trimmed due to adapters: 35198
+
+JSON report: course/verified/samples/FC20150701_1_BC54/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC54/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC54.R1.fq.gz -o course/verified/samples/FC20150701_1_BC54/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC54/trim_qc.html -j course/verified/samples/FC20150701_1_BC54/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.586*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.587*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.103*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.212*1.05] mapped 3583 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC54\tSM:FC20150701_1_BC54\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC54/R1.fq.gz
+[M::main] Real time: 5.239 sec; CPU: 5.492 sec; Peak RSS: 3.056 GB
+Processing sample FC20150701_1_BC55
+Read1 before filtering:
+total reads: 2082
+total bases: 235632
+Q20 bases: 193143(81.9681%)
+Q30 bases: 7599(3.22494%)
+
+Read1 after filtering:
+total reads: 1810
+total bases: 197720
+Q20 bases: 168303(85.1219%)
+Q30 bases: 6888(3.48371%)
+
+Filtering result:
+reads passed filter: 1810
+reads failed due to low quality: 146
+reads failed due to too many N: 0
+reads failed due to too short: 126
+reads with adapter trimmed: 1183
+bases trimmed due to adapters: 17070
+
+JSON report: course/verified/samples/FC20150701_1_BC55/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC55/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC55.R1.fq.gz -o course/verified/samples/FC20150701_1_BC55/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC55/trim_qc.html -j course/verified/samples/FC20150701_1_BC55/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::6.195*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::6.195*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::6.743*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::6.810*1.02] mapped 1810 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC55\tSM:FC20150701_1_BC55\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC55/R1.fq.gz
+[M::main] Real time: 6.838 sec; CPU: 6.997 sec; Peak RSS: 3.051 GB
+Processing sample FC20150701_1_BC56
+Read1 before filtering:
+total reads: 2023
+total bases: 228232
+Q20 bases: 186895(81.8882%)
+Q30 bases: 7433(3.25677%)
+
+Read1 after filtering:
+total reads: 1759
+total bases: 190782
+Q20 bases: 161888(84.855%)
+Q30 bases: 6836(3.58315%)
+
+Filtering result:
+reads passed filter: 1759
+reads failed due to low quality: 133
+reads failed due to too many N: 0
+reads failed due to too short: 131
+reads with adapter trimmed: 1219
+bases trimmed due to adapters: 17809
+
+JSON report: course/verified/samples/FC20150701_1_BC56/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC56/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC56.R1.fq.gz -o course/verified/samples/FC20150701_1_BC56/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC56/trim_qc.html -j course/verified/samples/FC20150701_1_BC56/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.541*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.541*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.038*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.108*1.03] mapped 1759 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC56\tSM:FC20150701_1_BC56\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC56/R1.fq.gz
+[M::main] Real time: 5.137 sec; CPU: 5.282 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC57
+Read1 before filtering:
+total reads: 2270
+total bases: 261377
+Q20 bases: 213659(81.7436%)
+Q30 bases: 8442(3.22982%)
+
+Read1 after filtering:
+total reads: 2001
+total bases: 220237
+Q20 bases: 186367(84.6211%)
+Q30 bases: 7773(3.52938%)
+
+Filtering result:
+reads passed filter: 2001
+reads failed due to low quality: 145
+reads failed due to too many N: 0
+reads failed due to too short: 124
+reads with adapter trimmed: 1296
+bases trimmed due to adapters: 19013
+
+JSON report: course/verified/samples/FC20150701_1_BC57/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC57/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC57.R1.fq.gz -o course/verified/samples/FC20150701_1_BC57/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC57/trim_qc.html -j course/verified/samples/FC20150701_1_BC57/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.054*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.055*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.595*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.661*1.02] mapped 2001 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC57\tSM:FC20150701_1_BC57\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC57/R1.fq.gz
+[M::main] Real time: 5.693 sec; CPU: 5.827 sec; Peak RSS: 3.046 GB
+Processing sample FC20150701_1_BC58
+Read1 before filtering:
+total reads: 1791
+total bases: 196239
+Q20 bases: 151516(77.2099%)
+Q30 bases: 4892(2.49288%)
+
+Read1 after filtering:
+total reads: 1421
+total bases: 151312
+Q20 bases: 124736(82.4363%)
+Q30 bases: 4394(2.90393%)
+
+Filtering result:
+reads passed filter: 1421
+reads failed due to low quality: 211
+reads failed due to too many N: 0
+reads failed due to too short: 159
+reads with adapter trimmed: 932
+bases trimmed due to adapters: 13870
+
+JSON report: course/verified/samples/FC20150701_1_BC58/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC58/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC58.R1.fq.gz -o course/verified/samples/FC20150701_1_BC58/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC58/trim_qc.html -j course/verified/samples/FC20150701_1_BC58/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.641*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.642*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.198*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.248*1.02] mapped 1421 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC58\tSM:FC20150701_1_BC58\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC58/R1.fq.gz
+[M::main] Real time: 5.283 sec; CPU: 5.376 sec; Peak RSS: 3.046 GB
+Processing sample FC20150701_1_BC59
+Read1 before filtering:
+total reads: 2302
+total bases: 259901
+Q20 bases: 212319(81.6923%)
+Q30 bases: 8593(3.30626%)
+
+Read1 after filtering:
+total reads: 1976
+total bases: 214180
+Q20 bases: 182118(85.0303%)
+Q30 bases: 7824(3.653%)
+
+Filtering result:
+reads passed filter: 1976
+reads failed due to low quality: 169
+reads failed due to too many N: 0
+reads failed due to too short: 157
+reads with adapter trimmed: 1354
+bases trimmed due to adapters: 20743
+
+JSON report: course/verified/samples/FC20150701_1_BC59/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC59/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC59.R1.fq.gz -o course/verified/samples/FC20150701_1_BC59/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC59/trim_qc.html -j course/verified/samples/FC20150701_1_BC59/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.399*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.400*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.872*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.934*1.02] mapped 1976 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC59\tSM:FC20150701_1_BC59\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC59/R1.fq.gz
+[M::main] Real time: 5.961 sec; CPU: 6.097 sec; Peak RSS: 3.050 GB
+Processing sample FC20150701_1_BC60
+Read1 before filtering:
+total reads: 1285
+total bases: 146711
+Q20 bases: 119938(81.7512%)
+Q30 bases: 4931(3.36103%)
+
+Read1 after filtering:
+total reads: 1126
+total bases: 123077
+Q20 bases: 104354(84.7876%)
+Q30 bases: 4502(3.65787%)
+
+Filtering result:
+reads passed filter: 1126
+reads failed due to low quality: 81
+reads failed due to too many N: 0
+reads failed due to too short: 78
+reads with adapter trimmed: 752
+bases trimmed due to adapters: 10805
+
+JSON report: course/verified/samples/FC20150701_1_BC60/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC60/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC60.R1.fq.gz -o course/verified/samples/FC20150701_1_BC60/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC60/trim_qc.html -j course/verified/samples/FC20150701_1_BC60/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.887*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.888*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.357*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.388*1.01] mapped 1126 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC60\tSM:FC20150701_1_BC60\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC60/R1.fq.gz
+[M::main] Real time: 5.413 sec; CPU: 5.454 sec; Peak RSS: 3.046 GB
+Processing sample FC20150701_1_BC61
+Read1 before filtering:
+total reads: 2281
+total bases: 263495
+Q20 bases: 214189(81.2877%)
+Q30 bases: 7655(2.90518%)
+
+Read1 after filtering:
+total reads: 2020
+total bases: 219482
+Q20 bases: 184677(84.1422%)
+Q30 bases: 6891(3.13967%)
+
+Filtering result:
+reads passed filter: 2020
+reads failed due to low quality: 144
+reads failed due to too many N: 0
+reads failed due to too short: 117
+reads with adapter trimmed: 1411
+bases trimmed due to adapters: 20868
+
+JSON report: course/verified/samples/FC20150701_1_BC61/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC61/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC61.R1.fq.gz -o course/verified/samples/FC20150701_1_BC61/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC61/trim_qc.html -j course/verified/samples/FC20150701_1_BC61/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.357*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.358*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::4.893*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::4.949*1.02] mapped 2020 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC61\tSM:FC20150701_1_BC61\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC61/R1.fq.gz
+[M::main] Real time: 4.974 sec; CPU: 5.079 sec; Peak RSS: 3.050 GB
+Processing sample FC20150701_1_BC62
+Read1 before filtering:
+total reads: 3170
+total bases: 360474
+Q20 bases: 294317(81.6472%)
+Q30 bases: 12052(3.34338%)
+
+Read1 after filtering:
+total reads: 2746
+total bases: 298900
+Q20 bases: 253813(84.9157%)
+Q30 bases: 11043(3.69455%)
+
+Filtering result:
+reads passed filter: 2746
+reads failed due to low quality: 239
+reads failed due to too many N: 0
+reads failed due to too short: 185
+reads with adapter trimmed: 1896
+bases trimmed due to adapters: 27734
+
+JSON report: course/verified/samples/FC20150701_1_BC62/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC62/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC62.R1.fq.gz -o course/verified/samples/FC20150701_1_BC62/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC62/trim_qc.html -j course/verified/samples/FC20150701_1_BC62/trim_qc.json 
+fastp v0.24.0, time used: 1 seconds
+[M::main::4.962*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.963*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.529*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.613*1.03] mapped 2746 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC62\tSM:FC20150701_1_BC62\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC62/R1.fq.gz
+[M::main] Real time: 5.642 sec; CPU: 5.836 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC63
+Read1 before filtering:
+total reads: 1432
+total bases: 163706
+Q20 bases: 134650(82.2511%)
+Q30 bases: 5088(3.10801%)
+
+Read1 after filtering:
+total reads: 1259
+total bases: 137450
+Q20 bases: 116718(84.9167%)
+Q30 bases: 4622(3.36268%)
+
+Filtering result:
+reads passed filter: 1259
+reads failed due to low quality: 81
+reads failed due to too many N: 0
+reads failed due to too short: 92
+reads with adapter trimmed: 864
+bases trimmed due to adapters: 12394
+
+JSON report: course/verified/samples/FC20150701_1_BC63/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC63/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC63.R1.fq.gz -o course/verified/samples/FC20150701_1_BC63/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC63/trim_qc.html -j course/verified/samples/FC20150701_1_BC63/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::4.627*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::4.627*1.00] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.146*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.189*1.02] mapped 1259 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC63\tSM:FC20150701_1_BC63\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC63/R1.fq.gz
+[M::main] Real time: 5.217 sec; CPU: 5.313 sec; Peak RSS: 3.052 GB
+Processing sample FC20150701_1_BC64
+Read1 before filtering:
+total reads: 2305
+total bases: 260631
+Q20 bases: 210507(80.7682%)
+Q30 bases: 8105(3.10976%)
+
+Read1 after filtering:
+total reads: 1992
+total bases: 215259
+Q20 bases: 181109(84.1354%)
+Q30 bases: 7399(3.43725%)
+
+Filtering result:
+reads passed filter: 1992
+reads failed due to low quality: 169
+reads failed due to too many N: 0
+reads failed due to too short: 144
+reads with adapter trimmed: 1355
+bases trimmed due to adapters: 20237
+
+JSON report: course/verified/samples/FC20150701_1_BC64/trim_qc.json
+HTML report: course/verified/samples/FC20150701_1_BC64/trim_qc.html
+
+fastp -i course/verified/work/demux/FC20150701_1_BC64.R1.fq.gz -o course/verified/samples/FC20150701_1_BC64/R1.fq.gz --adapter_sequence AGATCGGAA --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 4 -h course/verified/samples/FC20150701_1_BC64/trim_qc.html -j course/verified/samples/FC20150701_1_BC64/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::5.348*1.00] loaded/built the index for 1190 target sequence(s)
+[M::mm_mapopt_update::5.349*0.99] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1190
+[M::mm_idx_stat::5.924*1.00] distinct minimizers: 99449025 (87.80% are singletons); average occurrences: 1.613; average spacing: 6.099; total length: 978495272
+[M::worker_pipeline::5.982*1.02] mapped 1992 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 4 -R @RG\tID:FC20150701_1_BC64\tSM:FC20150701_1_BC64\tPL:ILLUMINA course/verified/work/ref.mmi course/verified/samples/FC20150701_1_BC64/R1.fq.gz
+[M::main] Real time: 6.010 sec; CPU: 6.108 sec; Peak RSS: 3.049 GB
+[mpileup] 48 samples in 48 input files
+[mpileup] maximum number of reads per input file set to -d 1000
+Lines   total/split/joined/realigned/removed/skipped:	5334/0/0/862/0/0
+Parsing course/annotation/soybean.csq.gff3.gz ...
+Warning: Ignoring GFF feature with unknown phase .. glyma.Wm82.gnm2.Gm01	phytozomev10	three_prime_UTR	27355	27655	.	-	.	Parent=transcript:glyma.Wm82.gnm2.ann1.Glyma.01G000100.1
+Indexed 88647 transcripts, 0 exons, 525934 CDSs, 193865 UTRs
+Warning: 193864 warnings were suppressed, increase verbosity to see them all
+Calling...
+Warning: Too many consequences for sample FC20150701_1_BC18 at glyma.Wm82.gnm2.Gm03:37938275, keeping the first 31 and skipping the rest.
+         The limit can be increased by setting the --ncsq parameter. This warning is printed only once.
+Warning: Could not verify synonymous start/stop at glyma.Wm82.gnm2.Gm12:16497587 due to small N_REF_PAD. (Improve me?)
+Note: Some samples had too many consequences to be represented in 0 bytes. If you need to record them all,
+      the limit can be increased by running with `--ncsq 17`.
+Variant records: 5334
+Completed successfully.
+Final annotation pass with --ncsq 64 to retain additional transcript consequences
+Parsing course/annotation/soybean.csq.gff3.gz ...
+Warning: Ignoring GFF feature with unknown phase .. glyma.Wm82.gnm2.Gm01	phytozomev10	three_prime_UTR	27355	27655	.	-	.	Parent=transcript:glyma.Wm82.gnm2.ann1.Glyma.01G000100.1
+Indexed 88647 transcripts, 0 exons, 525934 CDSs, 193865 UTRs
+Warning: 193864 warnings were suppressed, increase verbosity to see them all
+Calling...
+Warning: Could not verify synonymous start/stop at glyma.Wm82.gnm2.Gm12:16497587 due to small N_REF_PAD. (Improve me?)

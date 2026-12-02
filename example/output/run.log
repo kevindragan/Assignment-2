@@ -1,0 +1,117 @@
+Command: bash pipeline.sh --ref example/input/reference.fa --r1 example/input/R1.fastq --r2 example/input/R2.fastq --sample teaching_example --ploidy 1 --gff example/input/genes.gff3 --out example/output
+fastp 0.24.0
+2.27-r1193
+samtools 1.21
+bcftools 1.21
+[M::mm_idx_gen::0.004*1.27] collected minimizers
+[M::mm_idx_gen::0.004*1.18] sorted minimizers
+[M::main::0.005*1.17] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.005*1.17] distinct minimizers: 296 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.081; total length: 1800
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -x sr -I 8G -t 2 -d example/output/work/ref.mmi example/output/work/ref.fa
+[M::main] Real time: 0.005 sec; CPU: 0.006 sec; Peak RSS: 0.003 GB
+Read1 before filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Read2 before filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Read1 after filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Read2 after filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Filtering result:
+reads passed filter: 1080
+reads failed due to low quality: 0
+reads failed due to too many N: 0
+
+Insert size peak (evaluated by paired-end reads): 0
+
+JSON report: example/output/raw_qc.json
+HTML report: example/output/raw_qc.html
+
+fastp -i example/input/R1.fastq -I example/input/R2.fastq --disable_adapter_trimming --disable_quality_filtering --disable_length_filtering --disable_trim_poly_g --dont_eval_duplication --overrepresentation_analysis --thread 2 -h example/output/raw_qc.html -j example/output/raw_qc.json 
+fastp v0.24.0, time used: 0 seconds
+Processing sample teaching_example
+Detecting adapter sequence for read1...
+No adapter detected for read1
+
+Detecting adapter sequence for read2...
+No adapter detected for read2
+
+Read1 before filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Read2 before filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Read1 after filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Read2 after filtering:
+total reads: 540
+total bases: 54000
+Q20 bases: 54000(100%)
+Q30 bases: 54000(100%)
+
+Filtering result:
+reads passed filter: 1080
+reads failed due to low quality: 0
+reads failed due to too many N: 0
+reads failed due to too short: 0
+reads with adapter trimmed: 0
+bases trimmed due to adapters: 0
+
+Insert size peak (evaluated by paired-end reads): 0
+
+JSON report: example/output/samples/teaching_example/trim_qc.json
+HTML report: example/output/samples/teaching_example/trim_qc.html
+
+fastp -i example/input/R1.fastq -o example/output/samples/teaching_example/R1.fq.gz -I example/input/R2.fastq -O example/output/samples/teaching_example/R2.fq.gz --detect_adapter_for_pe --cut_tail --cut_window_size 4 --cut_mean_quality 20 --qualified_quality_phred 20 --unqualified_percent_limit 40 --length_required 50 --n_base_limit 5 --dont_eval_duplication --thread 2 -h example/output/samples/teaching_example/trim_qc.html -j example/output/samples/teaching_example/trim_qc.json 
+fastp v0.24.0, time used: 0 seconds
+[M::main::0.024*1.05] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.024*1.05] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.024*1.04] distinct minimizers: 296 (100.00% are singletons); average occurrences: 1.000; average spacing: 6.081; total length: 1800
+[M::worker_pipeline::0.030*1.12] mapped 1080 sequences
+[M::main] Version: 2.27-r1193
+[M::main] CMD: minimap2 -ax sr -t 2 -R @RG\tID:teaching_example\tSM:teaching_example\tPL:ILLUMINA example/output/work/ref.mmi example/output/samples/teaching_example/R1.fq.gz example/output/samples/teaching_example/R2.fq.gz
+[M::main] Real time: 0.031 sec; CPU: 0.034 sec; Peak RSS: 0.005 GB
+[mpileup] 1 samples in 1 input files
+[mpileup] maximum number of reads per input file set to -d 1000
+Lines   total/split/joined/realigned/removed/skipped:	2/0/0/0/0/0
+Parsing example/input/genes.gff3 ...
+Warning: Ignoring GFF feature with unknown phase .. toy_chr	class	exon	1	1800	.	+	.	ID=exon:toy;Parent=transcript:toy1
+Indexed 1 transcripts, 1 exons, 1 CDSs, 0 UTRs
+Calling...
+Variant records: 2
+Completed successfully.
+Final annotation pass with --ncsq 64 to retain additional transcript consequences
+Parsing example/input/genes.gff3 ...
+Warning: Ignoring GFF feature with unknown phase .. toy_chr	class	exon	1	1800	.	+	.	ID=exon:toy;Parent=transcript:toy1
+Indexed 1 transcripts, 1 exons, 1 CDSs, 0 UTRs
+Calling...
